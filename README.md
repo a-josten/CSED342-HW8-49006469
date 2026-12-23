@@ -125,16 +125,18 @@ For Problem 3, use `model_refined.py` to implement your improved model and `mode
 Keep your completed Problem 2 implementation in `model.py` unchanged so that you can compare it with your improved model.
 
 ```bash
-python train.py --module model_refined --out runs/refinement --device auto
-python evaluate.py --module model_refined --checkpoint runs/refinement/best.pt --split val
+python train.py --module model_refined --out runs/refine_C --device auto --config configs/refined.json
+python evaluate.py --module model_refined --checkpoint runs/refine_C/best.pt --split val
 ```
 
 Keep the optional model within 5M parameters and use the same dataset and evaluation procedure, including the fixed BPE tokenizer with vocabulary size 512 and context length 128. If you attempt Problem 3, briefly explain each method you tried, why you chose it, and what the results show. Compare measured validation PPL and parameter counts with the baseline model (Problem 2), and cite any resources used. Optional results do not replace the required result table.
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] |
-| Your experiment | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.18 | 4,902,400 |
+| Pre-norm + final LayerNorm (runs/refine_A) | 6.85 | 4,902,912 |
+| + dropout 0.0 (runs/refine_B) | 6.13 | 4,902,912 |
+| + learning rate 1e-3 (runs/refine_C) | 5.29 | 4,902,912 |
 
 Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
 
